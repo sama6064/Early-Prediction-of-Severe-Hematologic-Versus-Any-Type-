@@ -1,0 +1,19 @@
+,0
+Patients in the dataset,443
+No AE report (excluded),9
+Grade >=3 hematologic event in the first period (excluded),77
+No AE report after the first period (excluded),17
+At risk at the landmark,340
+Events after the landmark,134
+Event rate,0.394
+"Landmark day, median (IQR)",46 (43-50)
+Events in a period starting before day 84 (paclitaxel phase),48
+RQ3 cohort 'heme': at risk / events,340 / 134
+RQ3 cohort 'any': at risk / events,289 / 172
+RQ3 cohort 'Neutropenia': at risk / events,345 / 120
+RQ3 cohort 'Leukopenia': at risk / events,403 / 56
+RQ3 cohort 'Thrombocytopenia': at risk / events,408 / 52
+RQ3 cohort 'Febrile neutropenia': at risk / events,413 / 56
+RQ3 cohort 'Infection': at risk / events,407 / 77
+RQ3 cohort 'Fatigue': at risk / events,409 / 51
+RQ3 cohort 'Gastrointestinal': at risk / events,408 / 42

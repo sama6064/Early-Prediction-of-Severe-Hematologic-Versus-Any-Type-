@@ -1,0 +1,7 @@
+,0
+model,"LogisticRegression(class_weight='balanced', penalty='l1', random_state=0,
+                   solver='liblinear')"
+model__C,0.05
+inner CV AUC,0.7597542667828135
+Youden threshold,0.4676
+tier cut-points,[0.399 0.561]

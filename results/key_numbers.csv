@@ -1,0 +1,10 @@
+,0
+At risk / events,340 / 134
+"Landmark day, median (IQR)",46 (43-50)
+Primary AUC (95% CI),0.747 (0.693-0.795)
+Sensitivity / specificity,0.662 / 0.693
+Gain over arm alone,0.061
+Three-variable score AUC,0.733
+AUC with features known by day 28 / baseline only,0.673 / 0.680
+"Gain from early AEs, hematologic",0.067
+"Gain from early AEs, any grade >=3 AE",0.039
