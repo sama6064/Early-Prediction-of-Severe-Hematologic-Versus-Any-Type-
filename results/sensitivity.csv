@@ -1,6 +1,6 @@
 ,n,events,AUC
 Main analysis,340.0,134.0,0.7468663961744674
-Features known by day 28,340.0,134.0,0.6727044389701975
+Features from periods ended by day 28,340.0,134.0,0.6727044389701975
 Baseline features only,340.0,134.0,0.6795331594454909
 Fixed window: events within 16 weeks,340.0,134.0,0.7468663961744674
 Completed treatment (end code 18),285.0,111.0,0.7094249421835629
