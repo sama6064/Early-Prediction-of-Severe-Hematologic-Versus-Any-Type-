@@ -4,3 +4,4 @@ Features known by day 28,340.0,134.0,0.6727044389701975
 Baseline features only,340.0,134.0,0.6795331594454909
 Fixed window: events within 16 weeks,340.0,134.0,0.7468663961744674
 Completed treatment (end code 18),285.0,111.0,0.7094249421835629
+Patients without a later AE report counted as non-events,357.0,134.0,0.7389175200232024

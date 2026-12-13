@@ -35,9 +35,10 @@ ev_rate = float(flow["Event rate"])
 box(ax, 0.51, 0.36, 0.72, 0.11, f"Primary analysis (RQ1–RQ2): {flow['Events after the landmark']} events after the landmark ({ev_rate:.1%});\n"
     f"{flow['Events in a period starting before day 84 (paclitaxel phase)']} in a reporting period starting in the paclitaxel phase")
 arrow(ax, 0.51, 0.535, 0.51, 0.415)
-box(ax, 0.51, 0.10, 0.90, 0.13, "Sensitivity analyses (same patients): features known by day 28; baseline features only;\n"
-    f"events within 16 weeks of the landmark; completed treatment (n = {int(sens.loc['Completed treatment (end code 18)', 'n'])})", "#f4f4f4")
-arrow(ax, 0.51, 0.305, 0.51, 0.165)
+box(ax, 0.51, 0.10, 0.80, 0.17, "Sensitivity analyses (same 340 patients unless stated):\nperiods ended by day 28; baseline only; events within 16 weeks;\n"
+    f"completed treatment (n = {int(sens.loc['Completed treatment (end code 18)', 'n'])});\n"
+    f"17 excluded patients added as non-events (n = {int(sens.loc['Patients without a later AE report counted as non-events', 'n'])})", "#f4f4f4")
+arrow(ax, 0.51, 0.305, 0.51, 0.19)
 plt.savefig(f"{R}/paper_fig1_flow.png", dpi=200, bbox_inches="tight"); plt.close()
 
 tiers = pd.read_csv(f"{R}/tiers_by_carboplatin.csv")

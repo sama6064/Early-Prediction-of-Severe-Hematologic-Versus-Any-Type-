@@ -1,0 +1,3 @@
+,events,non_events,AUC,lo,hi
+Events in a period starting before day 84 (paclitaxel phase),48.0,206.0,0.903367718446602,0.866274549546028,0.93711171322382
+Events in a period starting on or after day 84 (AC phase),86.0,206.0,0.6595168209528111,0.5905141901436668,0.7203690191788853

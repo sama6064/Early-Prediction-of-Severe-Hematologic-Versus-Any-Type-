@@ -18,11 +18,11 @@ The landmark is the end of each patient's first adverse-event (AE) reporting per
 |---|---|
 | 1-3 | Methods: data, features, landmark cohort and outcome |
 | 4 | Evaluation tools: nested cross-validation, bootstrap, calibration |
-| 5 | RQ1: primary model and comparison of learners (learner-comparison table) |
+| 5 | RQ1: primary model and comparison of learners (learner-comparison table; all paired tests in `results/learner_tests.csv`) |
 | 6 | RQ2: comparison with what the clinician already knows (clinician-comparison table) |
 | 7 | Calibration, risk groups and decision curves (Fig. 2) |
 | 8 | Final model |
-| 9 | Sensitivity analyses and sample size |
+| 9 | Sensitivity analyses (including patients with no later AE report and events by treatment phase) and sample size |
 | 10 | RQ3: specific outcomes versus any grade >=3 AE (specific-outcomes table) |
 | 11 | Subgroups and permutation importance |
 | 12 | Key numbers |
