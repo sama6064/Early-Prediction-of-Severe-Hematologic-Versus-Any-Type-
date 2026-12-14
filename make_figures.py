@@ -11,35 +11,40 @@ ev = [int(c.split("/")[1]) for c in cohorts]
 sens = pd.read_csv(f"{R}/sensitivity.csv", index_col=0)
 
 
+FS = 10
+
+
 def box(ax, x, y, w, h, text, color="#eef1f6"):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.01,rounding_size=0.02",
                                 fc=color, ec="#33334a", lw=1.4))
-    ax.text(x, y, text, ha="center", va="center", fontsize=9.5, family="sans-serif")
+    ax.text(x, y, text, ha="center", va="center", fontsize=FS, family="sans-serif", linespacing=1.25)
 
 
 def arrow(ax, x0, y0, x1, y1):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", lw=1.4, color="#33334a"))
 
 
-fig, ax = plt.subplots(figsize=(10, 5.2))
-ax.set_xlim(-0.02, 1.02); ax.set_ylim(0, 1); ax.axis("off")
-box(ax, 0.35, 0.91, 0.46, 0.10, f"CALGB 40603 patients with treatment data\nn = {flow['Patients in the dataset']}")
-box(ax, 0.165, 0.64, 0.33, 0.20, "Excluded\n"
+plt.rcParams["font.size"] = 10  # Fig. 1 arrow-head size follows the base font size
+fig, ax = plt.subplots(figsize=(7.2, 7.4))
+ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+box(ax, 0.5, 0.94, 0.62, 0.075, f"CALGB 40603 patients with treatment data\nn = {flow['Patients in the dataset']}")
+box(ax, 0.165, 0.70, 0.31, 0.22, "Excluded\n"
     f"No AE report: {flow['No AE report (excluded)']}\n"
-    f"Grade ≥3 hematologic event in the\nfirst reporting period: {flow['Grade >=3 hematologic event in the first period (excluded)']}\n"
-    f"No AE report after the first period: {flow['No AE report after the first period (excluded)']}", "#f6eded")
-box(ax, 0.51, 0.64, 0.28, 0.20, f"At risk at the landmark\n(end of the first AE\nreporting period, median\nday {flow['Landmark day, median (IQR)']})\nn = {flow['At risk at the landmark']}")
-box(ax, 0.835, 0.64, 0.31, 0.15, f"RQ3: one landmark cohort\nper outcome\nn = {min(ns)}–{max(ns)} ({min(ev)}–{max(ev)} events)")
-arrow(ax, 0.30, 0.86, 0.19, 0.745); arrow(ax, 0.40, 0.86, 0.51, 0.745); arrow(ax, 0.50, 0.86, 0.81, 0.72)
+    f"Grade ≥3 hematologic\nevent in the first\nreporting period: {flow['Grade >=3 hematologic event in the first period (excluded)']}\n"
+    f"No AE report after the\nfirst period: {flow['No AE report after the first period (excluded)']}", "#f6eded")
+box(ax, 0.50, 0.70, 0.25, 0.25, f"At risk at\nthe landmark\n(end of the first\nAE reporting period,\nmedian day\n{flow['Landmark day, median (IQR)']})\nn = {flow['At risk at the landmark']}")
+box(ax, 0.845, 0.70, 0.28, 0.17, f"RQ3: one landmark\ncohort per outcome\nn = {min(ns)}–{max(ns)}\n({min(ev)}–{max(ev)} events)")
+arrow(ax, 0.40, 0.90, 0.20, 0.815); arrow(ax, 0.50, 0.90, 0.50, 0.815); arrow(ax, 0.60, 0.90, 0.82, 0.79)
 ev_rate = float(flow["Event rate"])
-box(ax, 0.51, 0.36, 0.72, 0.11, f"Primary analysis (RQ1–RQ2): {flow['Events after the landmark']} events after the landmark ({ev_rate:.1%});\n"
-    f"{flow['Events in a period starting before day 84 (paclitaxel phase)']} in a reporting period starting in the paclitaxel phase")
-arrow(ax, 0.51, 0.535, 0.51, 0.415)
-box(ax, 0.51, 0.10, 0.80, 0.17, "Sensitivity analyses (same 340 patients unless stated):\nperiods ended by day 28; baseline only; events within 16 weeks;\n"
+box(ax, 0.5, 0.40, 0.86, 0.11, f"Primary analysis (RQ1–RQ2): {flow['Events after the landmark']} events after the\n"
+    f"landmark ({ev_rate:.1%}); {flow['Events in a period starting before day 84 (paclitaxel phase)']} in a reporting period\nstarting in the paclitaxel phase")
+arrow(ax, 0.5, 0.585, 0.5, 0.455)
+box(ax, 0.5, 0.14, 0.92, 0.20, "Sensitivity analyses (same 340 patients unless stated):\nperiods ended by day 28; baseline only;\nevents within 16 weeks;\n"
     f"completed treatment (n = {int(sens.loc['Completed treatment (end code 18)', 'n'])});\n"
     f"17 excluded patients added as non-events (n = {int(sens.loc['Patients without a later AE report counted as non-events', 'n'])})", "#f4f4f4")
-arrow(ax, 0.51, 0.305, 0.51, 0.19)
-plt.savefig(f"{R}/paper_fig1_flow.png", dpi=200, bbox_inches="tight"); plt.close()
+arrow(ax, 0.5, 0.345, 0.5, 0.24)
+plt.savefig(f"{R}/paper_fig1_flow.png", dpi=250, bbox_inches="tight"); plt.close()
+plt.rcParams["font.size"] = 11
 
 tiers = pd.read_csv(f"{R}/tiers_by_carboplatin.csv")
 dca = pd.read_csv(f"{R}/dca.csv", index_col=0)
