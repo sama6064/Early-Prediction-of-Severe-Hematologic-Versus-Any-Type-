@@ -1,0 +1,7 @@
+,0
+Patients at risk,340
+Events after the landmark,134
+Patients with a changed landmark (all patients with an AE report),4
+Patients with a changed landmark (in the at-risk cohort),4
+"Landmark day, median (IQR), at-risk cohort",46 (43-50)
+Same patients as the primary cohort,True
