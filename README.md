@@ -1,6 +1,6 @@
 # Early prediction of severe hematologic toxicity after the first AE reporting period (CALGB 40603)
 
-Code for *Early Prediction of Severe Hematologic Versus Any-Type Toxicity After the First Adverse-Event Reporting Period of Neoadjuvant Chemotherapy: A Landmark Analysis of CALGB 40603 Trial Data*.
+Code for *Predicting Severe Chemotherapy Toxicity Using Early Adverse Events: A Landmark Machine Learning Analysis of the CALGB 40603 Trial*.
 
 The landmark is the end of each patient's first adverse-event (AE) reporting period (median day 46, IQR 43-50, counted from registration). Adverse events are recorded per reporting period with the worst grade in that period, so a calendar-day landmark cannot be built from these data.
 
